@@ -15,7 +15,8 @@
 /* header */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;gap:var(--space-6);min-height:72px}
-.logo img{height:44px;width:auto;background:transparent}
+.logo img{height:52px;width:auto;background:transparent}
+@media (max-width:420px){.logo img{height:40px}}
 .nav{display:flex;gap:var(--space-1);margin-left:auto}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--space-3);font-size:var(--text-sm);font-weight:500;text-decoration:none;color:var(--muted);border-radius:var(--radius-sm)}
 .nav a:hover{color:var(--ink);background:var(--surface-2)}
