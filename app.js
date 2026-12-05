@@ -273,22 +273,51 @@
   if(!left){ var e = document.querySelector('[data-open-empty]'); if(e) e.hidden = false; list.hidden = true; }
 })();
 
-/* homepage: show the first few open tenders from the tender preparation page */
+/* open tenders: live from the Payron Tracker (tenders.go.ke, refreshed every morning), with the page's own list as a fallback */
+var PAYRON_FEED = 'https://script.google.com/macros/s/AKfycbyArdPV86Upn1Z--JJnsPGapm2f4J93bxQ8w6Nk8lhB7ZStdEbuA1u5JA-7gT_1zQ0Kww/exec?feed=open';
+function payronFeed(cb){
+  if(!window.fetch){ cb(null); return; }
+  var done = false, timer = setTimeout(function(){ if(!done){ done = true; cb(null); } }, 8000);
+  fetch(PAYRON_FEED).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if(done) return; done = true; clearTimeout(timer);
+    cb(d && d.tenders && d.tenders.length ? d.tenders : null);
+  }).catch(function(){ if(!done){ done = true; clearTimeout(timer); cb(null); } });
+}
+function tenderLi(t){
+  var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'), c = document.createElement('span');
+  b.textContent = t.entity || 'Government entity';
+  var agpo = String(t.agpo || '').trim(), showAgpo = agpo && !/^(no|none|false|open|0)$/i.test(agpo);
+  a.appendChild(b); a.appendChild(document.createTextNode(' · ' + t.title + (t.ref ? ' (' + t.ref + ')' : '') + (showAgpo ? ' · AGPO: ' + agpo.replace(/^(yes|true)$/i,'Reserved') : '')));
+  var d = new Date(t.closeAt), ok = !isNaN(d);
+  c.className = 'on-close';
+  c.textContent = ok ? 'Closes ' + d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'Africa/Nairobi'}) : 'See notice';
+  li.setAttribute('data-close', t.closeAt); li.appendChild(a); li.appendChild(c);
+  return li;
+}
+/* tender preparation page: replace the typed list with the live one */
 (function(){
-  var sec = document.querySelector('[data-open-home]'); if(!sec || !window.fetch || !window.DOMParser) return;
+  var list = document.querySelector('[data-open-now]'); if(!list) return;
+  payronFeed(function(ts){
+    if(!ts) return;
+    list.innerHTML = ''; ts.forEach(function(t){ list.appendChild(tenderLi(t)); });
+    list.hidden = false; var e = document.querySelector('[data-open-empty]'); if(e) e.hidden = true;
+  });
+})();
+/* homepage: first four open tenders */
+(function(){
+  var sec = document.querySelector('[data-open-home]'); if(!sec) return;
   var list = sec.querySelector('[data-open-home-list]'); if(!list) return;
-  fetch(sec.getAttribute('data-open-home'), {credentials:'same-origin'}).then(function(r){ return r.ok ? r.text() : ''; }).then(function(html){
-    if(!html) return;
-    var doc = new DOMParser().parseFromString(html, 'text/html');
-    var now = Date.now(), n = 0;
-    doc.querySelectorAll('[data-open-now] li[data-close]').forEach(function(li){
-      if(n >= 4) return;
-      var t = Date.parse(li.getAttribute('data-close'));
-      if(!(t > now)) return;
-      list.appendChild(document.importNode(li, true)); n++;
-    });
-    if(n) sec.hidden = false;
-  }).catch(function(){});
+  function show(items){ list.innerHTML=''; items.slice(0,4).forEach(function(li){ list.appendChild(li); }); if(items.length) sec.hidden = false; }
+  payronFeed(function(ts){
+    if(ts){ show(ts.map(tenderLi)); return; }
+    if(!window.fetch || !window.DOMParser) return;
+    fetch(sec.getAttribute('data-open-home'), {credentials:'same-origin'}).then(function(r){ return r.ok ? r.text() : ''; }).then(function(html){
+      if(!html) return;
+      var doc = new DOMParser().parseFromString(html, 'text/html'), now = Date.now(), out = [];
+      doc.querySelectorAll('[data-open-now] li[data-close]').forEach(function(li){ var t = Date.parse(li.getAttribute('data-close')); if(t > now) out.push(document.importNode(li, true)); });
+      show(out);
+    }).catch(function(){});
+  });
 })();
 /* institutions we have served: slow right-to-left scroll */
 (function(){
