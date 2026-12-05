@@ -575,3 +575,13 @@ h1.h2{font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-4)}
   .foot-grid>div:nth-child(2){grid-row:auto}
   .foot-base{flex-direction:column;gap:var(--space-2)}
 }
+
+/* WhatsApp button: keep footer links clear of it, and add a soft pulse */
+.site-footer{padding-bottom:calc(var(--space-6) + 76px)}
+.foot-base{justify-content:flex-start;column-gap:var(--space-8)}
+.wa-float::before,.wa-float::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #25d366;pointer-events:none;animation:wa-pop 2.4s ease-out infinite}
+.wa-float::after{animation-delay:1.2s}
+.wa-float:hover::before,.wa-float:hover::after{animation-play-state:paused;opacity:0}
+@keyframes wa-pop{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.45);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wa-float::before,.wa-float::after{animation:none;display:none}}
+@media print{.site-footer{padding-bottom:var(--space-6)}}
