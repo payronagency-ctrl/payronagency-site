@@ -291,7 +291,7 @@ function tenderLi(t){
   var d = new Date(t.closeAt), ok = !isNaN(d);
   c.className = 'on-close';
   c.textContent = ok ? 'Closes ' + d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'Africa/Nairobi'}) : 'See notice';
-  li.setAttribute('data-close', t.closeAt); li.appendChild(a); li.appendChild(c);
+  li.setAttribute('data-close', t.closeAt); if (t.url) li.setAttribute('data-url', t.url); li.appendChild(a); li.appendChild(c);
   return li;
 }
 /* tender preparation page: replace the typed list with the live one */
@@ -363,4 +363,36 @@ document.querySelectorAll('[data-print]').forEach(function(b){ b.addEventListene
     '<a class="mbar-quote" href="' + q.getAttribute('href') + '"><span>Get a Quote</span></a>';
   document.body.appendChild(bar);
   document.body.classList.add('has-mbar');
+})();
+
+/* tender rows: tap to ask Payron for help on WhatsApp; "View notice" opens tenders.go.ke */
+function tenderClickable(li){
+  if (!li || li.classList.contains('on-item')) return;
+  var first = li.querySelector('span'), close = li.querySelector('.on-close');
+  var what = first ? first.textContent.replace(/\s+/g,' ').trim() : li.textContent.trim();
+  var when = close ? close.textContent.trim() : '';
+  var msg = 'Hello Payron, I would like help bidding for this tender: ' + what + (when ? ' (' + when + ')' : '') + '.';
+  li.classList.add('on-item');
+  var wa = document.createElement('a');
+  wa.className = 'on-wa'; wa.href = 'https://wa.me/254718639705?text=' + encodeURIComponent(msg);
+  wa.target = '_blank'; wa.rel = 'noopener noreferrer';
+  wa.setAttribute('aria-label', 'Get help with this tender on WhatsApp: ' + what);
+  li.appendChild(wa);
+  var acts = document.createElement('span'); acts.className = 'on-acts';
+  var help = document.createElement('span'); help.className = 'on-help'; help.textContent = 'Get help with this tender \u2192';
+  acts.appendChild(help);
+  var url = li.getAttribute('data-url');
+  if (url && /^https:\/\/(www\.)?tenders\.go\.ke\//.test(url)) {
+    var n = document.createElement('a'); n.className = 'on-notice'; n.href = url; n.target = '_blank'; n.rel = 'noopener noreferrer'; n.textContent = 'View notice \u2197';
+    acts.appendChild(n);
+  }
+  li.appendChild(acts);
+}
+function tenderClickableAll(){ document.querySelectorAll('[data-open-now] li, [data-open-home-list] li').forEach(tenderClickable); }
+(function(){
+  tenderClickableAll();
+  if (!('MutationObserver' in window)) return;
+  document.querySelectorAll('[data-open-now], [data-open-home-list]').forEach(function(list){
+    new MutationObserver(tenderClickableAll).observe(list, {childList:true});
+  });
 })();

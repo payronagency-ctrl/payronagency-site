@@ -680,3 +680,12 @@ h1.h2{font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-4)}
 .crumbs [aria-current]{color:var(--navy);font-weight:700}
 .crumb-sep{color:var(--faint)}
 @media print{.crumbs{display:none}}
+
+/* clickable tender rows */
+.open-now li.on-item{position:relative;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.open-now li.on-item:hover{border-color:var(--navy);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.on-wa{position:absolute;inset:0;border-radius:14px;z-index:1}
+.on-wa:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.on-acts{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--text-xs);font-weight:700}
+.on-help{color:#128c4a}
+.on-notice{position:relative;z-index:2;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
