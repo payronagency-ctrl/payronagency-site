@@ -285,6 +285,8 @@ function payronFeed(cb){
 }
 function tenderLi(t){
   var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'), c = document.createElement('span');
+  var tidy = function(s){ s = String(s || '').replace(/\s+/g,' ').trim(); var L = s.replace(/[^A-Za-z]/g,''); if (L && L.replace(/[^A-Z]/g,'').length / L.length > 0.7) { s = s.toLowerCase().replace(/(^|[.:;]\s+)([a-z])/g, function(m,a,c){ return a + c.toUpperCase(); }).replace(/\b(kenya|nairobi|mombasa|kisumu|nakuru|county|ict|ups|kemsa|kra|kpa|knh|ntsa|agpo|cctv|lan|wan|ppe|ii|iii|iv)\b/g, function(w){ return /^(kenya|nairobi|mombasa|kisumu|nakuru|county)$/.test(w) ? w.charAt(0).toUpperCase() + w.slice(1) : w.toUpperCase(); }); } return s; };
+  t = { entity: tidy(t.entity), title: tidy(t.title), ref: t.ref, closeAt: t.closeAt, agpo: t.agpo, url: t.url };
   b.textContent = t.entity || 'Government entity';
   var agpo = String(t.agpo || '').trim(), showAgpo = agpo && !/^(no|none|false|open|0)$/i.test(agpo);
   a.appendChild(b); a.appendChild(document.createTextNode(' · ' + t.title + (t.ref ? ' (' + t.ref + ')' : '') + (showAgpo ? ' · AGPO: ' + agpo.replace(/^(yes|true)$/i,'Reserved') : '')));
