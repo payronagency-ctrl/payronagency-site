@@ -293,3 +293,5 @@
   items.forEach(function(li){ var c = li.cloneNode(true); c.setAttribute('aria-hidden','true'); list.appendChild(c); });
   list.style.setProperty('--trust-dur', Math.max(40, items.length * 4) + 's');
 })();
+/* print buttons */
+document.querySelectorAll('[data-print]').forEach(function(b){ b.addEventListener('click', function(){ window.print(); }); });
