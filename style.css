@@ -508,3 +508,17 @@ h1.h2{font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-4)}
 .svc-note{margin-top:20px;max-width:760px}
 .doc-list{margin-top:18px}
 .rel-links{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+/* requirements (Dec 2026) */
+.req-cols{column-gap:var(--space-8);display:block}
+.req-cols li{break-inside:avoid;margin-bottom:8px}
+@media (min-width:760px){.req-cols{columns:2}}
+.dl-link{margin-top:var(--space-5)}
+.req-all{margin:clamp(3rem,6vw,5rem) 0}
+.req-faq{max-width:900px}
+.req-faq details{scroll-margin-top:110px}
+.req-faq .doc-list{margin:0 0 var(--space-4)}
+.req-faq details p{padding:0 0 var(--space-4)}
+.open-now{margin-top:var(--space-6);display:grid;gap:var(--space-3)}
+.open-now li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.open-now b{color:var(--navy)}
+.open-now .on-close{font-weight:700;color:#b3121f;white-space:nowrap}

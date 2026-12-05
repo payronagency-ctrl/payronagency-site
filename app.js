@@ -246,3 +246,23 @@
 
   var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();
+
+/* open a requirements panel when linked to by #id */
+(function(){
+  function openHash(){
+    var id = location.hash.slice(1); if(!id) return;
+    var el = document.getElementById(id);
+    if(el && el.tagName === 'DETAILS'){ el.open = true; el.scrollIntoView({block:'start'}); }
+  }
+  window.addEventListener('hashchange', openHash);
+  if(document.readyState !== 'loading') openHash(); else document.addEventListener('DOMContentLoaded', openHash);
+})();
+/* hide open opportunities after their closing date */
+(function(){
+  var list = document.querySelector('[data-open-now]'); if(!list) return;
+  var now = Date.now(), left = 0;
+  list.querySelectorAll('li[data-close]').forEach(function(li){
+    if(Date.parse(li.getAttribute('data-close')) < now) li.remove(); else left++;
+  });
+  if(!left){ var e = document.querySelector('[data-open-empty]'); if(e) e.hidden = false; list.hidden = true; }
+})();
