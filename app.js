@@ -284,3 +284,12 @@
     if(n) sec.hidden = false;
   }).catch(function(){});
 })();
+/* institutions we have served: slow right-to-left scroll */
+(function(){
+  var list = document.querySelector('.trust .trust-list'); if(!list || list.parentNode.classList.contains('trust-marquee')) return;
+  var wrap = document.createElement('div'); wrap.className = 'trust-marquee';
+  list.parentNode.insertBefore(wrap, list); wrap.appendChild(list);
+  var items = Array.prototype.slice.call(list.children);
+  items.forEach(function(li){ var c = li.cloneNode(true); c.setAttribute('aria-hidden','true'); list.appendChild(c); });
+  list.style.setProperty('--trust-dur', Math.max(40, items.length * 4) + 's');
+})();
