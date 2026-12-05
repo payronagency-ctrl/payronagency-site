@@ -672,3 +672,11 @@ h1.h2{font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-4)}
 .hero h1{font-size:clamp(2rem,1.4rem + 2.2vw,3.1rem);max-width:16ch}
 /* easier-to-read grey text */
 :root{--muted:#4c4868;--faint:#6c6888}
+/* breadcrumbs */
+.crumbs{border-bottom:1px solid var(--line);background:var(--surface);font-size:var(--text-xs);color:var(--muted)}
+.crumbs .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-block:10px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--navy);text-decoration:underline}
+.crumbs [aria-current]{color:var(--navy);font-weight:700}
+.crumb-sep{color:var(--faint)}
+@media print{.crumbs{display:none}}
