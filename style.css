@@ -538,3 +538,5 @@ h1.h2{font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-4)}
 .article-body ul{list-style:disc} .article-body ol{list-style:decimal}
 .article-body li{margin-bottom:var(--space-2)}
 .article-body .btn-row{margin-top:var(--space-8)}
+
+.contact-list dd a{display:inline-block;padding:6px 0}
