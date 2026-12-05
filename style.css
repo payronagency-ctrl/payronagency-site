@@ -560,7 +560,12 @@ h1.h2{font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-4)}
 .foot-grid>div:nth-child(2) .foot-links{display:block;columns:2;column-gap:var(--space-6)}
 .foot-grid>div:nth-child(2) .foot-links li{break-inside:avoid;margin-bottom:2px}
 .foot-base{margin-top:var(--space-6);padding-top:var(--space-4);font-size:var(--text-xs)}
-@media (max-width:1024px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:nth-child(2){grid-row:span 2}}
+@media (min-width:561px) and (max-width:1024px){
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid>.foot-brand{order:1}.foot-grid>div:nth-child(4){order:2}
+  .foot-grid>div:nth-child(2){order:3;grid-column:1/-1}.foot-grid>div:nth-child(2) .foot-links{columns:3}
+  .foot-grid>div:nth-child(3){order:4;grid-column:1/-1}.foot-grid>div:nth-child(3) .foot-links{display:block;columns:4;column-gap:var(--space-6)}
+}
 @media (max-width:560px){
   .site-footer{padding:var(--space-8) 0 var(--space-6)}
   .foot-grid{grid-template-columns:1fr 1fr;gap:var(--space-6) var(--space-4)}
