@@ -266,3 +266,21 @@
   });
   if(!left){ var e = document.querySelector('[data-open-empty]'); if(e) e.hidden = false; list.hidden = true; }
 })();
+
+/* homepage: show the first few open tenders from the tender preparation page */
+(function(){
+  var sec = document.querySelector('[data-open-home]'); if(!sec || !window.fetch || !window.DOMParser) return;
+  var list = sec.querySelector('[data-open-home-list]'); if(!list) return;
+  fetch(sec.getAttribute('data-open-home'), {credentials:'same-origin'}).then(function(r){ return r.ok ? r.text() : ''; }).then(function(html){
+    if(!html) return;
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var now = Date.now(), n = 0;
+    doc.querySelectorAll('[data-open-now] li[data-close]').forEach(function(li){
+      if(n >= 4) return;
+      var t = Date.parse(li.getAttribute('data-close'));
+      if(!(t > now)) return;
+      list.appendChild(document.importNode(li, true)); n++;
+    });
+    if(n) sec.hidden = false;
+  }).catch(function(){});
+})();
