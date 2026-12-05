@@ -92,6 +92,12 @@
       tf.hidden = !on;
       tenderInputs.forEach(function(i){ i.required = on; if (!on) i.removeAttribute('aria-invalid'); });
     }
+    try {
+      var qp = new URLSearchParams(location.search), want = qp.get('service'), about = qp.get('about');
+      if (want && [].some.call(svc.options, function(o){ return o.value === want || o.text === want; })) svc.value = want;
+      var need = form.querySelector('[name="need"]');
+      if (about && need && !need.value) need.value = 'About: ' + about.slice(0, 80) + '\n';
+    } catch (e) {}
     svc.addEventListener('change', syncTender); syncTender();
     form.addEventListener('input', function(e){ if (e.target.getAttribute('aria-invalid') && e.target.checkValidity()) e.target.removeAttribute('aria-invalid'); });
 
@@ -295,3 +301,37 @@
 })();
 /* print buttons */
 document.querySelectorAll('[data-print]').forEach(function(b){ b.addEventListener('click', function(){ window.print(); }); });
+
+/* quote links carry the service of the page they are on */
+(function(){
+  var map = {
+    'tender-preparation':['Tender Preparation',''], 'institutional-supplies':['Institutional Supplies',''],
+    'business-systems':['Business Systems',''], 'pricing':['Business Systems',''], 'payroll-bookkeeping':['Payroll & Bookkeeping',''],
+    'training':['Training','eGP training'], 'compliance-services':['Compliance Services',''],
+    'agpo-registration':['Compliance Services','AGPO registration'], 'egp-registration':['Compliance Services','eGP registration'],
+    'kra-tax-compliance-certificate':['Compliance Services','KRA tax compliance'], 'nca-registration':['Compliance Services','NCA registration'],
+    'company-registration':['Compliance Services','Company registration'], 'passport-application':['Compliance Services','Passport application'],
+    'ngo-registration':['Compliance Services','NGO / PBO registration'], 'brs-annual-returns':['Compliance Services','BRS annual returns'],
+    'affordable-housing-application':['Compliance Services','Affordable housing application']
+  };
+  var seg = location.pathname.split('/').filter(Boolean)[0] || '';
+  var m = map[seg]; if (!m) return;
+  document.querySelectorAll('a[href$="quote/"]').forEach(function(a){
+    var q = '?service=' + encodeURIComponent(m[0]) + (m[1] ? '&about=' + encodeURIComponent(m[1]) : '');
+    a.setAttribute('href', a.getAttribute('href') + q);
+  });
+})();
+
+/* phones: bottom action bar (Call, WhatsApp, Get a Quote) */
+(function(){
+  if (document.querySelector('.mbar')) return;
+  var q = document.querySelector('a.header-quote'); if (!q) return;
+  var wa = document.querySelector('a.wa-float');
+  var bar = document.createElement('nav'); bar.className = 'mbar'; bar.setAttribute('aria-label','Quick contact');
+  bar.innerHTML =
+    '<a href="tel:+254718639705"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call</span></a>' +
+    '<a class="mbar-wa" href="' + (wa ? wa.getAttribute('href') : 'https://wa.me/254718639705') + '" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>' +
+    '<a class="mbar-quote" href="' + q.getAttribute('href') + '"><span>Get a Quote</span></a>';
+  document.body.appendChild(bar);
+  document.body.classList.add('has-mbar');
+})();
