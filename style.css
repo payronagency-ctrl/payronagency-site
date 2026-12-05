@@ -605,3 +605,5 @@ h1.h2{font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-4)}
 }
 /* client portal heading: lighter, modern */
 .portal h2{font-weight:500;letter-spacing:-.025em;line-height:1.12}
+/* institutions served: lighter names */
+.trust-list li{font-weight:500;opacity:.75;letter-spacing:-.005em}
