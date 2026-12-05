@@ -274,7 +274,7 @@
 })();
 
 /* open tenders: live from the Payron Tracker (tenders.go.ke, refreshed every morning), with the page's own list as a fallback */
-var PAYRON_FEED = 'https://script.google.com/macros/s/AKfycbyArdPV86Upn1Z--JJnsPGapm2f4J93bxQ8w6Nk8lhB7ZStdEbuA1u5JA-7gT_1zQ0Kww/exec?feed=open';
+var PAYRON_FEED = 'https://script.google.com/macros/s/AKfycbySeI8GTq3uvz_vZlw6h3Ijy7PGCcca_zImPO_O-PWNWY286mykFqp4vVjdKTaghGzR/exec?feed=open';
 function payronFeed(cb){
   if(!window.fetch){ cb(null); return; }
   var done = false, timer = setTimeout(function(){ if(!done){ done = true; cb(null); } }, 8000);
