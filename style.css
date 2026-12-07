@@ -699,3 +699,11 @@ h1.h2{font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-4)}
 .trust-more{text-align:center;margin:14px 0 0;font-weight:600}
 .trust-more a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 #experience .cmp h3{font-size:1.05rem;line-height:1.35}
+
+/* audit fixes Dec 2026 */
+.flag-label{color:#7a5a00}
+.dark .flag-label,.retainer .flag-label,.contact.dark .flag-label{color:var(--yel)}
+.case .flag-label{color:var(--blue)}
+.doc-n{color:#7a5a00}
+.area-table th a{display:inline-block;padding:8px 0;min-height:24px}
+.doc-back{display:inline-block;padding:8px 0}
