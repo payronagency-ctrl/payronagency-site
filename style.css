@@ -707,3 +707,6 @@ h1.h2{font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-4)}
 .doc-n{color:#7a5a00}
 .area-table th a{display:inline-block;padding:8px 0;min-height:24px}
 .doc-back{display:inline-block;padding:8px 0}
+@media (min-width:1000px){.reach-grid{grid-template-columns:repeat(4,1fr)}}
+.reach-grid .cmp{display:flex;flex-direction:column}
+.reach-grid .cmp p{flex:1}
