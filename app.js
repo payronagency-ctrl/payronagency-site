@@ -280,6 +280,7 @@ function payronFeed(cb){
   var done = false, timer = setTimeout(function(){ if(!done){ done = true; cb(null); } }, 8000);
   fetch(PAYRON_FEED).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(done) return; done = true; clearTimeout(timer);
+    window.PAYRON_FEED_META = d || null;
     cb(d && d.tenders && d.tenders.length ? d.tenders : null);
   }).catch(function(){ if(!done){ done = true; clearTimeout(timer); cb(null); } });
 }
@@ -303,6 +304,10 @@ function tenderLi(t){
     if(!ts) return;
     list.innerHTML = ''; ts.forEach(function(t){ list.appendChild(tenderLi(t)); });
     list.hidden = false; var e = document.querySelector('[data-open-empty]'); if(e) e.hidden = true;
+    var m = window.PAYRON_FEED_META || {}, when = m.updated || m.updatedAt || m.ranAt || m.finderRan, u = document.querySelector('[data-open-updated]');
+    if(u){ var d = when ? new Date(isNaN(when) ? when : Number(when)) : null;
+      u.textContent = (d && !isNaN(d)) ? 'Last updated ' + d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Africa/Nairobi'}) + ' from tenders.go.ke. Always confirm details on the official notice.'
+        : 'Live list from tenders.go.ke, loaded ' + new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'}) + '. Always confirm details on the official notice.'; }
   });
 })();
 /* homepage: first four open tenders */
