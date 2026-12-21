@@ -15,7 +15,7 @@
 /* header */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;gap:var(--space-6);min-height:72px}
-.logo img{height:52px;width:auto;background:transparent}
+.logo{flex:none}.logo img{height:52px;width:auto;max-width:none;background:transparent}
 @media (max-width:420px){.logo img{height:40px}}
 .nav{display:flex;gap:var(--space-1);margin-left:auto}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--space-3);font-size:var(--text-sm);font-weight:500;text-decoration:none;color:var(--muted);border-radius:var(--radius-sm)}
@@ -309,7 +309,7 @@ h1.h2{font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-4)}
 .trust-list{gap:var(--space-2) var(--space-6)}
 .trust-list li{font-size:var(--text-base)}
 
-.sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4)}
+.sum-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-4)}
 .sum{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-6);border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--line)}
 .sum h3{font-size:var(--text-lg);font-weight:700}
 .sum p{font-size:var(--text-sm);color:var(--muted)}
@@ -395,6 +395,7 @@ h1.h2{font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-4)}
 
 @media (max-width:1024px){
   .sum-grid{grid-template-columns:1fr 1fr}
+  .sum-grid>.sum:last-child:nth-child(odd){grid-column:1/-1}
   .cmp-grid{grid-template-columns:1fr 1fr}
   .how-grid{grid-template-columns:1fr 1fr}
   .foot-grid{grid-template-columns:1fr 1fr}
@@ -654,6 +655,7 @@ h1.h2{font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-4)}
 .cmp.card-click .card-link{margin-top:var(--space-3)}
 
 /* phones: header shows Get a Quote; bottom action bar */
+@media (min-width:1081px) and (max-width:1519px){.header-cta{display:none}}
 @media (max-width:1080px){.header-quote{display:inline-flex;margin-left:auto}.header-cta{margin-left:var(--space-2)}}
 @media (max-width:640px){.header-cta{display:none}.header-quote{padding:0 var(--space-4);font-size:var(--text-sm)}}
 .mbar{display:none}
