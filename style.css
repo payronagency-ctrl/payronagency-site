@@ -173,7 +173,7 @@ td .muted{font-weight:500}
 .term-list li{background:rgba(255,255,255,.55);border-radius:var(--radius-md);padding:var(--space-4)}
 .term-list strong{display:block;font-family:var(--font-display);font-size:var(--text-xl);font-weight:800;line-height:1.1}
 .term-list span{font-size:var(--text-sm)}
-.terms .muted{color:var(--yel-ink)}
+.terms .muted{color:var(--navy)}
 
 /* demo */
 .demo{background:var(--surface);border-block:1px solid var(--line)}
@@ -658,12 +658,15 @@ h1.h2{font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-4)}
 @media (min-width:1081px) and (max-width:1519px){.header-cta{display:none}}
 @media (max-width:1080px){.header-quote{display:inline-flex;margin-left:auto}.header-cta{margin-left:var(--space-2)}}
 @media (max-width:640px){.header-cta{display:none}.header-quote{padding:0 var(--space-4);font-size:var(--text-sm)}}
+/* small phones: the bottom bar already has Get a Quote, so the header keeps the logo and menu */
+.menu-btn{flex:none}
+@media (max-width:480px){.header-quote{display:none}.menu-btn{margin-left:auto}}
 .mbar{display:none}
 @media (max-width:640px){
-  .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(28,22,69,.08)}
-  .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;color:var(--navy);background:var(--surface-2)}
+  .mbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.3fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(28,22,69,.08)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-height:46px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;color:var(--navy);background:var(--surface-2)}
   .mbar svg{width:18px;height:18px;fill:currentColor}
-  .mbar .mbar-wa{background:#25d366;color:#fff}
+  .mbar .mbar-wa{background:#25d366;color:var(--navy)}
   .mbar .mbar-quote{background:var(--yel);color:var(--navy)}
   .has-mbar .wa-float{display:none}
   .has-mbar .site-footer{padding-bottom:calc(var(--space-6) + 76px)}

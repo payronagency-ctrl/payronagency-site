@@ -161,6 +161,17 @@
   }
 
 
+  // a form that could not be sent: say so, keep what was typed, and offer WhatsApp
+  function sendFailed(err, btn, label, waMsg){
+    btn.disabled = false; btn.textContent = label;
+    err.textContent = 'We could not send this, so you are not signed up yet. Please try again, or ';
+    var a = document.createElement('a');
+    a.href = 'https://wa.me/254718639705?text=' + encodeURIComponent(waMsg);
+    a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'send it on WhatsApp';
+    err.appendChild(a); err.appendChild(document.createTextNode('.'));
+    err.hidden = false; err.setAttribute('tabindex','-1'); err.focus();
+  }
+
   // tender alerts sign-up
   document.querySelectorAll('.alerts-form').forEach(function(f){
     var err = f.querySelector('.form-err'), btn = f.querySelector('button[type=submit]'), ok = f.querySelector('.alerts-done');
@@ -183,7 +194,7 @@
           btn.disabled = false; btn.textContent = 'Send me tender alerts';
           err.textContent = j && j.error === 'phone' ? 'Please check your WhatsApp number.' : 'Something went wrong. Please try again or message us on WhatsApp.'; err.hidden = false;
         })
-        .catch(function(){ window.open('https://wa.me/254718639705?text=' + encodeURIComponent(waMsg), '_blank', 'noopener'); fin(); });
+        .catch(function(){ sendFailed(err, btn, 'Send me tender alerts', waMsg); });
     });
   });
 
@@ -206,7 +217,7 @@
       fetch(f.getAttribute('data-endpoint'), {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(d)})
         .then(function(r){ return r.json(); })
         .then(function(j){ if (j && j.ok) return fin(); btn.disabled = false; btn.textContent = label; err.textContent = j && j.error === 'phone' ? 'Please check your phone number.' : 'Something went wrong. Please try again or message us on WhatsApp.'; err.hidden = false; })
-        .catch(function(){ window.open('https://wa.me/254718639705?text=' + encodeURIComponent('Hello Payron. ' + d.need + ' Name: ' + d.name), '_blank', 'noopener'); fin(); });
+        .catch(function(){ sendFailed(err, btn, label, 'Hello Payron. ' + d.need + ' Name: ' + d.name); });
     });
   });
 
@@ -348,7 +359,8 @@ document.querySelectorAll('[data-print]').forEach(function(b){ b.addEventListene
     'kra-tax-compliance-certificate':['Compliance Services','KRA tax compliance'], 'nca-registration':['Compliance Services','NCA registration'],
     'company-registration':['Compliance Services','Company registration'], 'passport-application':['Compliance Services','Passport application'],
     'ngo-registration':['Compliance Services','NGO / PBO registration'], 'brs-annual-returns':['Compliance Services','BRS annual returns'],
-    'affordable-housing-application':['Compliance Services','Affordable housing application']
+    'affordable-housing-application':['Compliance Services','Affordable housing application'],
+    'overseas-jobs':['Other','Overseas job application']
   };
   var seg = location.pathname.split('/').filter(Boolean)[0] || '';
   var m = map[seg]; if (!m) return;
